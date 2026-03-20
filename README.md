@@ -10,7 +10,7 @@ A atividade foi separada em tres versoes:
 - `tcp-clock-simple`: comunicacao TCP simples, com atendimento sequencial e `BufferedReader`/`BufferedWriter`.
 - `tcp-clock-multithread`: comunicacao TCP com multithread para atender varios clientes ao mesmo tempo.
 
-Em todas as versoes, o cliente envia o nome de uma regiao e o servidor responde com a data e hora atual. Quando a regiao e invalida, o servidor devolve uma mensagem simples de erro.
+Em todas as versoes, o cliente envia o nome de uma regiao e o servidor responde com a data e hora formatada. Quando a regiao e invalida, o servidor devolve uma mensagem de erro.
 
 ## Organizacao de Pastas
 
@@ -57,6 +57,7 @@ java -cp bin ClienteHorarioUdp America/Sao_Paulo
 
 - O cliente envia para `localhost` na porta `6789`.
 - O codigo segue o estilo classico com `aSocket`, `request`, `reply` e fechamento no `finally`.
+- O cliente usa `setSoTimeout(5000)` e exibe `Servidor ocupado ou offline` se nao houver resposta em 5 segundos.
 
 ### 2. Versao TCP Single-Thread
 
@@ -99,12 +100,13 @@ java -cp bin ClienteHorarioTcp America/Sao_Paulo
 
 - O cliente tambem se conecta em `localhost` na porta `12345`.
 - O servidor principal aceita a conexao e repassa o atendimento para uma `Thread`.
+- Cada thread registra no console qual nome de thread esta atendendo qual cliente (IP/porta).
 
 ## Analise Tecnica
 
-Na versao `tcp-clock-simple`, o servidor atende um cliente por vez. Enquanto uma conexao esta sendo processada, as demais precisam esperar na fila do sistema operacional.
+Na versao `tcp-clock-simple`, o servidor atende um cliente por vez. Enquanto uma conexao esta sendo processada, as demais precisam esperar na fila do sistema operacional. Isso tende a aumentar o tempo de espera percebido quando varios clientes tentam se conectar ao mesmo tempo.
 
-Na versao `tcp-clock-multithread`, cada conexao aceita pelo `accept()` e entregue para uma nova `Thread`. Assim, o loop principal volta imediatamente a esperar novos clientes.
+Na versao `tcp-clock-multithread`, cada conexao aceita pelo `accept()` e entregue para uma nova `Thread`. Assim, o loop principal volta imediatamente a esperar novos clientes, reduzindo a fila de espera e melhorando a percepcao de desempenho em acessos simultaneos.
 
 Em resumo:
 

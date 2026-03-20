@@ -2,8 +2,20 @@ import java.io.*;
 import java.net.*;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 
+/**
+ * Autor: Artur
+ * Data: 20/03/2026
+ * Resumo: Servidor TCP single-thread que aceita uma conexao por vez, processa
+ * a regiao enviada pelo cliente e devolve a data/hora formatada.
+ *
+ * @author Artur
+ */
 public class ServidorHorarioTcp {
+    private static final DateTimeFormatter FORMATADOR =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z");
+
     public static void main(String[] args) {
         int port = 12345;
         try (ServerSocket serverSocket = new ServerSocket(port)) {
@@ -22,9 +34,9 @@ public class ServidorHorarioTcp {
 
                         try {
                             ZonedDateTime horaAtual = ZonedDateTime.now(ZoneId.of(receivedMessage));
-                            resposta = horaAtual.toString();
+                            resposta = horaAtual.format(FORMATADOR);
                         } catch (Exception ex) {
-                            resposta = "Regiao invalida";
+                            resposta = "Erro: regiao invalida -> " + receivedMessage;
                         }
 
                         out.write(resposta + "\n");

@@ -1,6 +1,14 @@
 import java.io.*;
 import java.net.*;
 
+/**
+ * Autor: Artur
+ * Data: 20/03/2026
+ * Resumo: Cliente TCP simples que abre uma conexao com o servidor, envia a
+ * regiao desejada e exibe a resposta recebida.
+ *
+ * @author Artur
+ */
 public class ClienteHorarioTcp {
     public static void main(String args[]) {
         Socket s = null;

@@ -2,8 +2,20 @@ import java.io.*;
 import java.net.*;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 
+/**
+ * Autor: Artur
+ * Data: 20/03/2026
+ * Resumo: Servidor UDP que permanece em loop aguardando datagramas com a
+ * regiao solicitada e devolve a data/hora formatada ou uma mensagem de erro.
+ *
+ * @author Artur
+ */
 public class ServidorHorarioUdp {
+    private static final DateTimeFormatter FORMATADOR =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z");
+
     public static void main(String args[]) {
         DatagramSocket aSocket = null;
         try {
@@ -20,9 +32,9 @@ public class ServidorHorarioUdp {
 
                 try {
                     ZonedDateTime horaAtual = ZonedDateTime.now(ZoneId.of(regiao));
-                    resposta = horaAtual.toString();
+                    resposta = horaAtual.format(FORMATADOR);
                 } catch (Exception ex) {
-                    resposta = "Regiao Invalida";
+                    resposta = "Erro: regiao invalida -> " + regiao;
                 }
 
                 byte[] rep = resposta.getBytes();

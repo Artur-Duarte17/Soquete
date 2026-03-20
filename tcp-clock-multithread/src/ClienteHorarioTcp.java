@@ -1,6 +1,14 @@
 import java.io.*;
 import java.net.*;
 
+/**
+ * Autor: Artur
+ * Data: 20/03/2026
+ * Resumo: Cliente TCP para a versao concorrente que envia a regiao desejada ao
+ * servidor e exibe a resposta formatada recebida.
+ *
+ * @author Artur
+ */
 public class ClienteHorarioTcp {
     public static void main(String args[]) {
         Socket s = null;
